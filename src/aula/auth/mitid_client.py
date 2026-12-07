@@ -442,7 +442,7 @@ class MitIDAuthClient:
 
     @staticmethod
     def _broker_page_error(page: httpx.Response, soup: BeautifulSoup) -> SAMLError:
-        feedback = element_text(soup, ".kc-feedback-text")
+        feedback = element_text(soup, ".kc-feedback-text, .alert-text")
         if feedback and "privat" in feedback.lower():
             return SAMLError(
                 f"The broker refused the login because the identity is tied to a private "
